@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * Tema do painel. Cores e fontes da marca GovPar ficam só aqui.
+ * Cada variável vira também uma classe do Tailwind (ex.: bg-marca, font-titulo).
+ */
+@theme {
+  /* Fontes oficiais: Nexa (títulos) e MADE Tommy (texto). Enquanto a licença
+     para web não é confirmada, usamos substitutas gratuitas. Para trocar,
+     altere estas duas linhas e os imports de fonte em src/main.tsx. */
+  --font-titulo: "Montserrat Variable", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "Outfit Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* Cores institucionais (Manual de Identidade Visual, item 3.2). */
+  --color-marca: #0b2e3c;
+  --color-verde: #0d8785;
+  --color-amarelo: #fcc22f;
+  --color-laranja: #fb8500;
+
+  /* Variações do manual (item 3.3) usadas na interface. */
+  --color-marca-escura: #051a21;
+  --color-verde-escuro: #0a706e;
+  --color-azul: #2185ab;
+
+  /* Superfícies e texto. */
+  --color-fundo: #f2f5f6;
+  --color-superficie: #ffffff;
+  --color-borda: #d9e1e4;
+  --color-grade: #e3e9ec;
+  --color-tinta: #0b2e3c;
+  --color-tinta-suave: #4a6470;
+  --color-sobre-marca-suave: #b7c7ce;
+
+  /* Gráficos e barras de progresso. */
+  --color-serie: #2185ab;
+  --color-progresso: #0d8785;
+  --color-trilha: #d6eceb;
+
+  /* Situação das metas: cor do ícone e fundo da etiqueta.
+     O texto da etiqueta usa sempre --color-tinta. */
+  --color-alcancada: #0a706e;
+  --color-alcancada-fundo: #e0f3f2;
+  --color-nao-alcancada: #b42318;
+  --color-nao-alcancada-fundo: #fce9e6;
+  --color-alterada: #b86100;
+  --color-alterada-fundo: #fff0db;
+  --color-em-execucao: #1a6b8a;
+  --color-em-execucao-fundo: #e3f0f5;
+  --color-a-verificar: #5b6b73;
+  --color-a-verificar-fundo: #eceff1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+  }
+
+  body {
+    background-color: var(--color-fundo);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Elemento gráfico de apoio da marca (retícula de pontos), usado de forma
+   discreta no cabeçalho, como orienta o manual (item 5.2). */
+@utility reticula {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1.5px, transparent 1.6px);
+  background-size: 12px 12px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+}

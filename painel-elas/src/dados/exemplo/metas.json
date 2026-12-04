@@ -1,0 +1,289 @@
+[
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Mobilização e inscrição",
+    "indicador": "Mulheres inscritas",
+    "previsto": 200,
+    "realizado": 214,
+    "unidade": "mulheres",
+    "situacao": "alcancada",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-inscricoes"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Capacitação",
+    "indicador": "Jornada do Conhecimento (20h)",
+    "previsto": 80,
+    "realizado": 76,
+    "unidade": "mulheres",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-jornada"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Capacitação",
+    "indicador": "Capacitação em Gestão e Negócios (60h)",
+    "previsto": 120,
+    "realizado": 97,
+    "unidade": "mulheres",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-gestao"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Capacitação",
+    "indicador": "Horas de capacitação",
+    "previsto": 160,
+    "realizado": 128,
+    "unidade": "horas",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-horas"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Capacitação",
+    "indicador": "Mulheres certificadas (mínimo)",
+    "previsto": 150,
+    "realizado": 112,
+    "unidade": "mulheres",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Mentoria",
+    "indicador": "Mentoria individual",
+    "previsto": 40,
+    "realizado": 31,
+    "unidade": "mulheres",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-mentorias"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Mentoria",
+    "indicador": "Planos de negócio",
+    "previsto": 20,
+    "realizado": 12,
+    "unidade": "planos",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Mentoria",
+    "indicador": "Formalizações (MEI)",
+    "previsto": 20,
+    "realizado": 9,
+    "unidade": "formalizações",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-mei"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Feira de Negócios",
+    "indicador": "Expositoras na Feira de Negócios",
+    "previsto": 20,
+    "realizado": 22,
+    "unidade": "expositoras",
+    "situacao": "alcancada",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-feira-expositoras"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Feira de Negócios",
+    "indicador": "Público da Feira",
+    "previsto": 400,
+    "realizado": 310,
+    "unidade": "pessoas",
+    "situacao": "nao_alcancada",
+    "justificativa": "Exemplo: chuva forte no dia do evento reduziu a circulação de público no local.",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-feira-publico"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Feira de Negócios",
+    "indicador": "Satisfação (NPS)",
+    "previsto": 80,
+    "realizado": null,
+    "unidade": "pontos",
+    "situacao": "a_verificar"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Kits didáticos",
+    "previsto": 220,
+    "realizado": 220,
+    "unidade": "kits",
+    "situacao": "alcancada",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-kits"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Folders",
+    "previsto": 2500,
+    "realizado": 2500,
+    "unidade": "folders",
+    "situacao": "alcancada"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Cartazes",
+    "previsto": 50,
+    "realizado": 30,
+    "unidade": "cartazes",
+    "situacao": "alterada"
+  },
+  {
+    "execucao": "Nova Iguaçu/RJ",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Mídia kits",
+    "previsto": 100,
+    "realizado": 60,
+    "unidade": "mídia kits",
+    "situacao": "alterada",
+    "justificativa": "Exemplo: quantidade reduzida para remanejar recurso à divulgação digital.",
+    "anuencia": "Ofício nº 000/2026 (exemplo)",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-midia-kits"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Mobilização e inscrição",
+    "indicador": "Mulheres inscritas",
+    "previsto": 150,
+    "realizado": 163,
+    "unidade": "mulheres",
+    "situacao": "alcancada",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-inscricoes"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Capacitação",
+    "indicador": "Jornada do Conhecimento (20h)",
+    "previsto": 60,
+    "realizado": 41,
+    "unidade": "mulheres",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Capacitação",
+    "indicador": "Capacitação em Gestão e Negócios (60h)",
+    "previsto": 90,
+    "realizado": 52,
+    "unidade": "mulheres",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Capacitação",
+    "indicador": "Horas de capacitação",
+    "previsto": 160,
+    "realizado": 72,
+    "unidade": "horas",
+    "situacao": "em_execucao",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-horas"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Capacitação",
+    "indicador": "Mulheres certificadas (mínimo)",
+    "previsto": 110,
+    "realizado": null,
+    "unidade": "mulheres",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Mentoria",
+    "indicador": "Mentoria individual",
+    "previsto": 30,
+    "realizado": 11,
+    "unidade": "mulheres",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Mentoria",
+    "indicador": "Planos de negócio",
+    "previsto": 15,
+    "realizado": 3,
+    "unidade": "planos",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Mentoria",
+    "indicador": "Formalizações (MEI)",
+    "previsto": 15,
+    "realizado": 2,
+    "unidade": "formalizações",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Feira de Negócios",
+    "indicador": "Expositoras na Feira de Negócios",
+    "previsto": 15,
+    "realizado": null,
+    "unidade": "expositoras",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Feira de Negócios",
+    "indicador": "Público da Feira",
+    "previsto": 300,
+    "realizado": null,
+    "unidade": "pessoas",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Feira de Negócios",
+    "indicador": "Satisfação (NPS)",
+    "previsto": 80,
+    "realizado": null,
+    "unidade": "pontos",
+    "situacao": "em_execucao"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Kits didáticos",
+    "previsto": 165,
+    "realizado": 150,
+    "unidade": "kits",
+    "situacao": "alterada",
+    "justificativa": "Exemplo: lote entregue com 15 kits a menos; reposição combinada com o fornecedor."
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Folders",
+    "previsto": 2000,
+    "realizado": 2000,
+    "unidade": "folders",
+    "situacao": "alcancada",
+    "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-folders"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Cartazes",
+    "previsto": 40,
+    "realizado": 40,
+    "unidade": "cartazes",
+    "situacao": "a_verificar"
+  },
+  {
+    "execucao": "Cidade Exemplo/UF",
+    "etapa": "Materiais e comunicação",
+    "indicador": "Mídia kits",
+    "previsto": 80,
+    "realizado": 20,
+    "unidade": "mídia kits",
+    "situacao": "nao_alcancada"
+  }
+]
