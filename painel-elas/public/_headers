@@ -1,0 +1,7 @@
+# Cabeçalhos aplicados pela Netlify a todas as páginas (vale também para
+# deploy manual, arrastando a pasta). Mantém o site fora dos buscadores.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer

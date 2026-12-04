@@ -10,7 +10,7 @@ export function FaixaDeAviso({ modo }: { modo: Modo }) {
         <span>
           <strong className="font-bold">Dados de exemplo.</strong> Os valores são fictícios e servem só para
           demonstração.
-          {modo === 'interno' && ' Modo interno ainda sem login: não publicar.'}
+          {modo === 'interno' && ' Protótipo da visão interna, ainda sem login.'}
         </span>
       </p>
     </div>

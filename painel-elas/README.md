@@ -129,7 +129,7 @@ Pontos a decidir nessa etapa:
 
 ## O que falta para o modo interno (autenticação)
 
-Nada de autenticação foi implementado. Hoje `useAcesso` (`src/auth/acesso.ts`) libera sempre, e por isso o modo interno mostra o aviso "ainda sem login: não publicar".
+Nada de autenticação foi implementado. Hoje `useAcesso` (`src/auth/acesso.ts`) libera sempre, e por isso o modo interno mostra o aviso "ainda sem login" na faixa do topo.
 
 Para concluir:
 
@@ -142,7 +142,7 @@ Para concluir:
 
 - O painel mostra só números agregados; nenhum dado pessoal de cursista.
 - Não há dado real nem credencial no repositório. Os previstos de Nova Iguaçu/RJ vêm do plano de trabalho; todo o restante dos dados de exemplo é fictício (ver `src/dados/exemplo/LEIA-ME.md`).
-- O site pede para não ser indexado: `<meta name="robots">` em `index.html` e o cabeçalho `X-Robots-Tag` em `netlify.toml`.
+- O site pede para não ser indexado: `<meta name="robots">` em `index.html` e o cabeçalho `X-Robots-Tag` em `public/_headers`.
 - Links de evidência só viram link clicável se forem `http(s)` (`src/lib/url.ts`).
 - **Limite do esqueleto:** com os dados de exemplo, o filtro do modo público roda no navegador, e os arquivos de exemplo vão inteiros no pacote do site. Isso só é aceitável porque os dados são fictícios. Com dados reais, o filtro precisa rodar na função do servidor.
 
@@ -155,4 +155,8 @@ Para concluir:
 
 ## Deploy (futuro)
 
-O `netlify.toml` já está pronto. Na Netlify, defina o diretório base como `painel-elas` e cadastre `VITE_MODO` e `VITE_FONTE_DADOS`. Não publique enquanto o painel estiver com dados de exemplo ou com o modo interno sem login.
+**Protótipo com dados de exemplo (deploy manual).** Rode `npm run build` (ou `npm run build:interno`) e arraste a pasta `dist/` para a Netlify. Não precisa de variável de ambiente nem de repositório ligado.
+
+**Deploy contínuo pelo repositório.** O `netlify.toml` já está pronto. Na Netlify, defina o diretório base como `painel-elas` e cadastre `VITE_MODO` e `VITE_FONTE_DADOS`.
+
+O endereço da Netlify é aberto a quem tiver o link. Não publique com dados reais enquanto o modo interno estiver sem login.
