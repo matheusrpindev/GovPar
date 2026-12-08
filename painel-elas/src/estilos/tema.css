@@ -31,6 +31,9 @@
   --color-tinta-suave: #4a6470;
   --color-sobre-marca-suave: #b7c7ce;
 
+  /* Bloco de pendências do modo interno (variação do amarelo no manual). */
+  --color-pendencia-fundo: #ffe8b0;
+
   /* Gráficos e barras de progresso. */
   --color-serie: #2185ab;
   --color-progresso: #0d8785;

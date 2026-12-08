@@ -1,4 +1,5 @@
 import { ProtecaoDeRota } from './auth/ProtecaoDeRota'
+import { BlocoDePendencias } from './componentes/BlocoDePendencias'
 import { Cabecalho } from './componentes/Cabecalho'
 import { FaixaDeAviso } from './componentes/FaixaDeAviso'
 import { NavegacaoDeSecoes } from './componentes/NavegacaoDeSecoes'
@@ -59,16 +60,18 @@ function Painel() {
         {dados && (
           <>
             {secaoVisivel('visao-geral', MODO) && <VisaoGeral metas={dados.metas} />}
+            {/* As pendências dependem de campos que só existem nos dados do modo interno. */}
+            {dados.modo === 'interno' && (secaoVisivel('alteracoes', MODO) || secaoVisivel('evidencias', MODO)) && (
+              <BlocoDePendencias metas={dados.metas}>
+                {secaoVisivel('alteracoes', MODO) && <Alteracoes metas={dados.metas} />}
+                {secaoVisivel('evidencias', MODO) && <EvidenciasPendentes metas={dados.metas} />}
+              </BlocoDePendencias>
+            )}
             {secaoVisivel('previsto-realizado', MODO) && (
-              <PrevistoRealizado metas={dados.metas} mostrarSituacao={dados.modo === 'interno'} />
+              <PrevistoRealizado metas={dados.metas} detalhada={dados.modo === 'interno'} />
             )}
             {secaoVisivel('evolucao-semanal', MODO) && (
               <EvolucaoSemanal key={execucao?.nome} registros={dados.semanal} />
-            )}
-            {/* As seções abaixo dependem de campos que só existem nos dados do modo interno. */}
-            {dados.modo === 'interno' && secaoVisivel('alteracoes', MODO) && <Alteracoes metas={dados.metas} />}
-            {dados.modo === 'interno' && secaoVisivel('evidencias', MODO) && (
-              <EvidenciasPendentes metas={dados.metas} />
             )}
           </>
         )}

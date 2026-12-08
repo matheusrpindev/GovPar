@@ -1,21 +1,23 @@
 import { Fragment } from 'react'
 import { BarraDeProgresso } from '../componentes/BarraDeProgresso'
 import { EtiquetaSituacao } from '../componentes/EtiquetaSituacao'
+import { LinkDeEvidencia } from '../componentes/LinkDeEvidencia'
 import { Cartao, EstadoVazio, Secao } from '../componentes/Secao'
 import type { MetaPublica, Situacao } from '../dados/tipos'
-import { formatarNumero } from '../lib/formatacao'
+import { formatarData, formatarNumero } from '../lib/formatacao'
 import { agruparPorEtapa } from '../lib/metas'
 import { calcularProgresso } from '../lib/progresso'
 
-/** No modo público as metas chegam sem a situação. */
-type MetaDaTabela = MetaPublica & { situacao?: Situacao }
+/** No modo público as metas chegam sem situação, data máxima e evidência. */
+type MetaDaTabela = MetaPublica & { situacao?: Situacao; dataLimite?: string; evidenciaUrl?: string }
 
 interface Props {
   metas: MetaDaTabela[]
-  mostrarSituacao: boolean
+  /** Visão interna: mostra também data máxima de execução, situação e link de evidências. */
+  detalhada: boolean
 }
 
-export function PrevistoRealizado({ metas, mostrarSituacao }: Props) {
+export function PrevistoRealizado({ metas, detalhada }: Props) {
   const grupos = agruparPorEtapa(metas)
 
   return (
@@ -24,8 +26,8 @@ export function PrevistoRealizado({ metas, mostrarSituacao }: Props) {
         <EstadoVazio>Nenhuma meta cadastrada para esta execução.</EstadoVazio>
       ) : (
         <>
-          <TabelaDeMetas grupos={grupos} mostrarSituacao={mostrarSituacao} />
-          <ListaDeMetas grupos={grupos} mostrarSituacao={mostrarSituacao} />
+          <TabelaDeMetas grupos={grupos} detalhada={detalhada} />
+          <ListaDeMetas grupos={grupos} detalhada={detalhada} />
         </>
       )}
     </Secao>
@@ -34,26 +36,36 @@ export function PrevistoRealizado({ metas, mostrarSituacao }: Props) {
 
 interface PropsDosGrupos {
   grupos: Array<[string, MetaDaTabela[]]>
-  mostrarSituacao: boolean
+  detalhada: boolean
+}
+
+function dataMaxima(meta: MetaDaTabela): string {
+  return meta.dataLimite ? formatarData(meta.dataLimite) : '—'
 }
 
 function rotuloDaBarra(meta: MetaDaTabela): string {
   return `${meta.indicador}: realizado em relação ao previsto`
 }
 
-/** Telas médias e grandes: tabela. */
-function TabelaDeMetas({ grupos, mostrarSituacao }: PropsDosGrupos) {
-  const colunas = mostrarSituacao ? 5 : 4
+/** Telas largas: tabela. A visão detalhada tem mais colunas e só cabe em telas maiores. */
+function TabelaDeMetas({ grupos, detalhada }: PropsDosGrupos) {
+  const colunas = detalhada ? 7 : 4
   return (
-    <Cartao className="hidden overflow-hidden md:block">
+    <Cartao className={`hidden overflow-hidden ${detalhada ? 'lg:block' : 'md:block'}`}>
       <table className="w-full text-left">
         <thead className="border-b border-borda text-sm text-tinta-suave">
           <tr>
             <th scope="col" className="px-5 py-3 font-medium">Indicador</th>
             <th scope="col" className="px-3 py-3 text-right font-medium">Previsto</th>
             <th scope="col" className="px-3 py-3 text-right font-medium">Realizado</th>
-            <th scope="col" className="w-1/4 px-5 py-3 font-medium">Progresso</th>
-            {mostrarSituacao && <th scope="col" className="px-5 py-3 font-medium">Situação</th>}
+            <th scope="col" className={`px-5 py-3 font-medium ${detalhada ? 'w-1/6' : 'w-1/4'}`}>Progresso</th>
+            {detalhada && (
+              <>
+                <th scope="col" className="px-3 py-3 font-medium">Data máxima de execução</th>
+                <th scope="col" className="px-3 py-3 font-medium">Situação</th>
+                <th scope="col" className="px-5 py-3 font-medium">Link evidências</th>
+              </>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -78,8 +90,14 @@ function TabelaDeMetas({ grupos, mostrarSituacao }: PropsDosGrupos) {
                       rotulo={rotuloDaBarra(meta)}
                     />
                   </td>
-                  {mostrarSituacao && (
-                    <td className="px-5 py-3">{meta.situacao && <EtiquetaSituacao situacao={meta.situacao} />}</td>
+                  {detalhada && (
+                    <>
+                      <td className="px-3 py-3 whitespace-nowrap tabular-nums">{dataMaxima(meta)}</td>
+                      <td className="px-3 py-3">{meta.situacao && <EtiquetaSituacao situacao={meta.situacao} />}</td>
+                      <td className="px-5 py-3">
+                        <LinkDeEvidencia url={meta.evidenciaUrl} indicador={meta.indicador} />
+                      </td>
+                    </>
                   )}
                 </tr>
               ))}
@@ -91,10 +109,10 @@ function TabelaDeMetas({ grupos, mostrarSituacao }: PropsDosGrupos) {
   )
 }
 
-/** Celular: uma ficha por meta, sem rolagem lateral. */
-function ListaDeMetas({ grupos, mostrarSituacao }: PropsDosGrupos) {
+/** Telas estreitas: uma ficha por meta, sem rolagem lateral. */
+function ListaDeMetas({ grupos, detalhada }: PropsDosGrupos) {
   return (
-    <div className="space-y-5 md:hidden">
+    <div className={`space-y-5 ${detalhada ? 'lg:hidden' : 'md:hidden'}`}>
       {grupos.map(([etapa, metasDaEtapa]) => (
         <div key={etapa}>
           <h3 className="mb-2 text-sm font-bold">{etapa}</h3>
@@ -113,10 +131,19 @@ function ListaDeMetas({ grupos, mostrarSituacao }: PropsDosGrupos) {
                       rotulo={rotuloDaBarra(meta)}
                     />
                   </div>
-                  {mostrarSituacao && meta.situacao && (
-                    <div className="mt-3">
-                      <EtiquetaSituacao situacao={meta.situacao} />
-                    </div>
+                  {detalhada && (
+                    <>
+                      <p className="mt-3 text-sm text-tinta-suave">
+                        Data máxima de execução: <span className="font-medium text-tinta">{dataMaxima(meta)}</span>
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        {meta.situacao && <EtiquetaSituacao situacao={meta.situacao} />}
+                        <span className="flex items-center gap-2 text-sm text-tinta-suave">
+                          Evidência:
+                          <LinkDeEvidencia url={meta.evidenciaUrl} indicador={meta.indicador} />
+                        </span>
+                      </div>
+                    </>
                   )}
                 </li>
               ))}

@@ -7,7 +7,7 @@ import { estaNaLista } from './texto'
  * Aplica o modo aos dados de uma execução.
  *
  * No modo público, ficam só os indicadores liberados e os campos sensíveis
- * (situação, justificativa, anuência e evidência) são removidos.
+ * (situação, data máxima, justificativa, anuência e evidência) são removidos.
  *
  * IMPORTANTE: com a planilha real, esta função precisa rodar NO SERVIDOR
  * (na Netlify Function), antes de responder ao navegador. Rodando no

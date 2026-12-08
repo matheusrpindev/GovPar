@@ -23,6 +23,8 @@ export interface Meta {
   /** Ex.: "mulheres", "planos", "%" */
   unidade: string
   situacao: Situacao
+  /** Data máxima de execução da meta, em ISO (AAAA-MM-DD). */
+  dataLimite?: string
   /** Obrigatória quando a situação é "alterada" ou "nao_alcancada". */
   justificativa?: string
   /** Referência ao aval do financiador. */
@@ -48,7 +50,7 @@ export interface Execucao {
 }
 
 /** Campos que nunca saem no modo público. */
-export type CampoSensivel = 'situacao' | 'justificativa' | 'anuencia' | 'evidenciaUrl'
+export type CampoSensivel = 'situacao' | 'dataLimite' | 'justificativa' | 'anuencia' | 'evidenciaUrl'
 
 /** A meta como aparece no modo público: só os números. */
 export type MetaPublica = Omit<Meta, CampoSensivel>

@@ -46,6 +46,10 @@ function dataIso(linha: Linha, campo: string, onde: string): string {
   return valor
 }
 
+function dataIsoOpcional(linha: Linha, campo: string, onde: string): string | undefined {
+  return textoOpcional(linha, campo) === undefined ? undefined : dataIso(linha, campo, onde)
+}
+
 function lista(dados: unknown, onde: string): unknown[] {
   if (!Array.isArray(dados)) throw new Error(`${onde}: esperava uma lista.`)
   return dados
@@ -75,6 +79,7 @@ export function validarMetas(dados: unknown): Meta[] {
       realizado: numeroOuNulo(linha, 'realizado', onde),
       unidade: texto(linha, 'unidade', onde),
       situacao: situacao as Situacao,
+      dataLimite: dataIsoOpcional(linha, 'dataLimite', onde),
       justificativa: textoOpcional(linha, 'justificativa'),
       anuencia: textoOpcional(linha, 'anuencia'),
       evidenciaUrl: textoOpcional(linha, 'evidenciaUrl'),

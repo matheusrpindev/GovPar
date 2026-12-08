@@ -37,7 +37,7 @@ export function Alteracoes({ metas }: { metas: Meta[] }) {
 function FichaDeAlteracao({ meta }: { meta: Meta }) {
   const pendente = semJustificativa(meta)
   return (
-    <Cartao className={`h-full p-5 ${pendente ? 'border-l-4 border-l-laranja' : ''}`}>
+    <Cartao className={`h-full p-5 ${pendente ? 'border-2 border-laranja' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="font-texto font-semibold">{meta.indicador}</h3>
@@ -53,8 +53,8 @@ function FichaDeAlteracao({ meta }: { meta: Meta }) {
         <div>
           <dt className="font-medium text-tinta-suave">Justificativa</dt>
           {pendente ? (
-            <dd className="mt-1 flex items-center gap-2 rounded-lg bg-alterada-fundo px-3 py-2 font-medium">
-              <Icone nome="alerta" className="size-4 text-alterada" />
+            <dd className="mt-1 flex items-center gap-2 rounded-lg bg-amarelo px-3 py-2.5 text-base font-bold">
+              <Icone nome="alerta" className="size-5" />
               Sem justificativa registrada
             </dd>
           ) : (

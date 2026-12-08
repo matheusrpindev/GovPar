@@ -43,15 +43,14 @@ O painel pode virar um site público ou uma ferramenta interna. Essa decisão se
 | | Público | Interno |
 |---|---|---|
 | Visão geral | sim | sim |
-| Previsto x realizado | só metas liberadas, sem situação | todas as metas, com situação |
+| Pendências (alterações e justificativas, evidências pendentes) | não | sim, em destaque logo depois da visão geral |
+| Previsto x realizado | só metas liberadas, sem situação | todas as metas, com data máxima de execução, situação e link de evidências |
 | Evolução semanal | só mentorias e formalizações | todos os indicadores |
-| Alterações e justificativas | não | sim |
-| Evidências pendentes | não | sim |
 | Login | não | restrito a `@govpar.org.br` (a implementar) |
 
 Onde cada regra fica:
 
-- **Quais seções aparecem em cada modo:** `src/config/secoes.ts`.
+- **Quais seções aparecem em cada modo, e em que ordem na navegação:** `src/config/secoes.ts`.
 - **Quais indicadores são públicos e quais vão para os cartões da visão geral:** `src/config/indicadores.ts`. Os nomes precisam bater com a coluna "indicador" da planilha (a comparação ignora acentos e maiúsculas).
 - **Remoção dos campos sensíveis no modo público:** `src/lib/visibilidade.ts`.
 - **Proteção de acesso:** `src/auth/ProtecaoDeRota.tsx` envolve o painel inteiro e consulta `src/auth/acesso.ts`.
@@ -116,7 +115,7 @@ Colunas esperadas, iguais aos tipos em `src/dados/tipos.ts`:
 
 | Aba | Colunas |
 |---|---|
-| Metas | `execucao`, `etapa`, `indicador`, `previsto`, `realizado`, `unidade`, `situacao`, `justificativa`, `anuencia`, `evidenciaUrl` |
+| Metas | `execucao`, `etapa`, `indicador`, `previsto`, `realizado`, `unidade`, `situacao`, `dataLimite` (data máxima de execução, `AAAA-MM-DD`), `justificativa`, `anuencia`, `evidenciaUrl` |
 | Semanal | `execucao`, `semana` (segunda-feira, `AAAA-MM-DD`), `indicador`, `valor` |
 
 Valores aceitos em `situacao`: `alcancada`, `nao_alcancada`, `alterada`, `em_execucao`, `a_verificar`.

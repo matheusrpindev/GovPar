@@ -60,6 +60,12 @@ describe('validação', () => {
     expect(validarMetas([linha])[0]).toMatchObject({ previsto: null, realizado: null })
     expect(() => validarMetas([{ ...linha, realizado: 'dez' }])).toThrow(/realizado/)
   })
+  it('aceita a data máxima vazia, mas não fora do formato', () => {
+    const linha = { execucao: 'A', etapa: 'B', indicador: 'C', previsto: 1, realizado: 1, unidade: 'u', situacao: 'alcancada' }
+    expect(validarMetas([linha])[0]?.dataLimite).toBeUndefined()
+    expect(validarMetas([{ ...linha, dataLimite: '2026-12-18' }])[0]?.dataLimite).toBe('2026-12-18')
+    expect(() => validarMetas([{ ...linha, dataLimite: '18/12/2026' }])).toThrow(/dataLimite/)
+  })
   it('exige data ISO na série semanal', () => {
     expect(() => validarSemanal([{ execucao: 'A', semana: '30/11/2026', indicador: 'C', valor: 1 }])).toThrow(/AAAA-MM-DD/)
   })
@@ -72,7 +78,13 @@ describe('modo e acesso', () => {
   })
   it('esconde as seções internas no modo público', () => {
     expect(secoesVisiveis('publico').map((secao) => secao.id)).toEqual(['visao-geral', 'previsto-realizado', 'evolucao-semanal'])
-    expect(secoesVisiveis('interno')).toHaveLength(5)
+    expect(secoesVisiveis('interno').map((secao) => secao.id)).toEqual([
+      'visao-geral',
+      'alteracoes',
+      'evidencias',
+      'previsto-realizado',
+      'evolucao-semanal',
+    ])
   })
   it('só aceita e-mails do domínio da GovPar', () => {
     expect(emailPermitido('Pessoa@GovPar.org.br')).toBe(true)

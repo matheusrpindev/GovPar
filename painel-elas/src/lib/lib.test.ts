@@ -72,8 +72,12 @@ describe('metas', () => {
     expect(lista.map((item) => item.indicador)).toEqual(['C', 'B'])
   })
   it('lista metas sem evidência', () => {
-    const lista = metasSemEvidencia([meta({ indicador: 'A' }), meta({ indicador: 'B', evidenciaUrl: 'https://x.invalid' })])
-    expect(lista.map((item) => item.indicador)).toEqual(['A'])
+    const lista = metasSemEvidencia([
+      meta({ indicador: 'A' }),
+      meta({ indicador: 'B', evidenciaUrl: 'https://x.invalid' }),
+      meta({ indicador: 'C', evidenciaUrl: 'javascript:alert(1)' }),
+    ])
+    expect(lista.map((item) => item.indicador)).toEqual(['A', 'C'])
   })
 })
 
@@ -104,7 +108,7 @@ describe('urlSegura', () => {
 
 describe('prepararParaModo', () => {
   const metas = [
-    meta({ indicador: 'Mulheres inscritas', situacao: 'nao_alcancada', justificativa: 'Motivo', anuencia: 'Ofício', evidenciaUrl: 'https://x.invalid' }),
+    meta({ indicador: 'Mulheres inscritas', situacao: 'nao_alcancada', dataLimite: '2026-11-21', justificativa: 'Motivo', anuencia: 'Ofício', evidenciaUrl: 'https://x.invalid' }),
     meta({ indicador: 'Cartazes' }),
   ]
   const semanal: RegistroSemanal[] = [
@@ -125,6 +129,6 @@ describe('prepararParaModo', () => {
       { execucao: 'Teste/UF', etapa: 'Etapa', indicador: 'Mulheres inscritas', previsto: 10, realizado: 5, unidade: 'itens' },
     ])
     expect(dados.semanal.map((r) => r.indicador)).toEqual(['Formalizações'])
-    expect(JSON.stringify(dados)).not.toMatch(/situacao|justificativa|anuencia|evidencia|Motivo|Ofício/)
+    expect(JSON.stringify(dados)).not.toMatch(/situacao|dataLimite|justificativa|anuencia|evidencia|Motivo|Ofício|2026-11-21/)
   })
 })

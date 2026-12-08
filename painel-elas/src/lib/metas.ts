@@ -1,4 +1,5 @@
 import type { Meta, Situacao } from '../dados/tipos'
+import { urlSegura } from './url'
 
 export const ROTULO_DA_SITUACAO: Record<Situacao, string> = {
   alcancada: 'Alcançada',
@@ -35,6 +36,7 @@ export function metasComAlteracao(metas: Meta[]): Meta[] {
     .sort((a, b) => Number(semJustificativa(b)) - Number(semJustificativa(a)))
 }
 
+/** Metas sem link de evidência. Um link fora do padrão http(s) conta como pendência. */
 export function metasSemEvidencia(metas: Meta[]): Meta[] {
-  return metas.filter((meta) => !meta.evidenciaUrl)
+  return metas.filter((meta) => !urlSegura(meta.evidenciaUrl))
 }

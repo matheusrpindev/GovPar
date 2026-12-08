@@ -7,6 +7,7 @@
     "realizado": 214,
     "unidade": "mulheres",
     "situacao": "alcancada",
+    "dataLimite": "2026-09-11",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-inscricoes"
   },
   {
@@ -17,6 +18,7 @@
     "realizado": 76,
     "unidade": "mulheres",
     "situacao": "em_execucao",
+    "dataLimite": "2026-10-30",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-jornada"
   },
   {
@@ -27,6 +29,7 @@
     "realizado": 97,
     "unidade": "mulheres",
     "situacao": "em_execucao",
+    "dataLimite": "2026-12-18",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-gestao"
   },
   {
@@ -37,6 +40,7 @@
     "realizado": 128,
     "unidade": "horas",
     "situacao": "em_execucao",
+    "dataLimite": "2026-12-18",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-horas"
   },
   {
@@ -46,7 +50,8 @@
     "previsto": 150,
     "realizado": 112,
     "unidade": "mulheres",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-01-15"
   },
   {
     "execucao": "Nova Iguaçu/RJ",
@@ -56,6 +61,7 @@
     "realizado": 31,
     "unidade": "mulheres",
     "situacao": "em_execucao",
+    "dataLimite": "2027-01-29",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-mentorias"
   },
   {
@@ -65,7 +71,8 @@
     "previsto": 20,
     "realizado": 12,
     "unidade": "planos",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-01-29"
   },
   {
     "execucao": "Nova Iguaçu/RJ",
@@ -75,6 +82,7 @@
     "realizado": 9,
     "unidade": "formalizações",
     "situacao": "em_execucao",
+    "dataLimite": "2027-02-12",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-mei"
   },
   {
@@ -85,6 +93,7 @@
     "realizado": 22,
     "unidade": "expositoras",
     "situacao": "alcancada",
+    "dataLimite": "2026-11-21",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-feira-expositoras"
   },
   {
@@ -95,6 +104,7 @@
     "realizado": 310,
     "unidade": "pessoas",
     "situacao": "nao_alcancada",
+    "dataLimite": "2026-11-21",
     "justificativa": "Exemplo: chuva forte no dia do evento reduziu a circulação de público no local.",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-feira-publico"
   },
@@ -115,6 +125,7 @@
     "realizado": 220,
     "unidade": "kits",
     "situacao": "alcancada",
+    "dataLimite": "2026-09-11",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-kits"
   },
   {
@@ -124,7 +135,8 @@
     "previsto": 2500,
     "realizado": 2500,
     "unidade": "folders",
-    "situacao": "alcancada"
+    "situacao": "alcancada",
+    "dataLimite": "2026-08-28"
   },
   {
     "execucao": "Nova Iguaçu/RJ",
@@ -133,7 +145,8 @@
     "previsto": 50,
     "realizado": 30,
     "unidade": "cartazes",
-    "situacao": "alterada"
+    "situacao": "alterada",
+    "dataLimite": "2026-08-28"
   },
   {
     "execucao": "Nova Iguaçu/RJ",
@@ -143,6 +156,7 @@
     "realizado": 60,
     "unidade": "mídia kits",
     "situacao": "alterada",
+    "dataLimite": "2026-10-16",
     "justificativa": "Exemplo: quantidade reduzida para remanejar recurso à divulgação digital.",
     "anuencia": "Ofício nº 000/2026 (exemplo)",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ni-midia-kits"
@@ -155,6 +169,7 @@
     "realizado": 163,
     "unidade": "mulheres",
     "situacao": "alcancada",
+    "dataLimite": "2026-09-04",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-inscricoes"
   },
   {
@@ -164,7 +179,8 @@
     "previsto": 60,
     "realizado": 41,
     "unidade": "mulheres",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2026-11-27"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -173,7 +189,8 @@
     "previsto": 90,
     "realizado": 52,
     "unidade": "mulheres",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-01-22"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -183,6 +200,7 @@
     "realizado": 72,
     "unidade": "horas",
     "situacao": "em_execucao",
+    "dataLimite": "2027-01-22",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-horas"
   },
   {
@@ -192,7 +210,8 @@
     "previsto": 110,
     "realizado": null,
     "unidade": "mulheres",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-02-19"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -201,7 +220,8 @@
     "previsto": 30,
     "realizado": 11,
     "unidade": "mulheres",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-03-05"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -210,7 +230,8 @@
     "previsto": 15,
     "realizado": 3,
     "unidade": "planos",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-03-05"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -219,7 +240,8 @@
     "previsto": 15,
     "realizado": 2,
     "unidade": "formalizações",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-03-19"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -228,7 +250,8 @@
     "previsto": 15,
     "realizado": null,
     "unidade": "expositoras",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-03-27"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -237,7 +260,8 @@
     "previsto": 300,
     "realizado": null,
     "unidade": "pessoas",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-03-27"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -246,7 +270,8 @@
     "previsto": 80,
     "realizado": null,
     "unidade": "pontos",
-    "situacao": "em_execucao"
+    "situacao": "em_execucao",
+    "dataLimite": "2027-04-02"
   },
   {
     "execucao": "Cidade Exemplo/UF",
@@ -256,6 +281,7 @@
     "realizado": 150,
     "unidade": "kits",
     "situacao": "alterada",
+    "dataLimite": "2026-09-04",
     "justificativa": "Exemplo: lote entregue com 15 kits a menos; reposição combinada com o fornecedor."
   },
   {
@@ -266,6 +292,7 @@
     "realizado": 2000,
     "unidade": "folders",
     "situacao": "alcancada",
+    "dataLimite": "2026-08-21",
     "evidenciaUrl": "https://exemplo.invalid/evidencias/ce-folders"
   },
   {
@@ -284,6 +311,7 @@
     "previsto": 80,
     "realizado": 20,
     "unidade": "mídia kits",
-    "situacao": "nao_alcancada"
+    "situacao": "nao_alcancada",
+    "dataLimite": "2026-10-09"
   }
 ]
